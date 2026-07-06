@@ -1,0 +1,13 @@
+{
+  "valid_customer": {
+    "first_name": "Zamzam",
+    "last_name": "Rotich",
+    "postal_code": "00100"
+  },
+
+  "missing_first_name": {
+    "first_name": "",
+    "last_name": "Rotich",
+    "postal_code": "00100"
+  }
+}

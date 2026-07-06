@@ -3,7 +3,6 @@ class ProductPage:
         self.page = page
         self.inventory_items = ".inventory_item"
         self.product_title = ".title"
-        self.add_backpack_button = "#add-to-cart-sauce-labs-backpack"
         self.cart_badge = ".shopping_cart_badge"
         self.cart_link = ".shopping_cart_link"
 
@@ -13,8 +12,8 @@ class ProductPage:
     def get_product_count(self):
         return self.page.locator(self.inventory_items).count()
 
-    def add_backpack_to_cart(self):
-        self.page.click(self.add_backpack_button)
+    def add_product_to_cart(self, button_selector):
+        self.page.click(button_selector)
 
     def get_cart_badge_count(self):
         return self.page.text_content(self.cart_badge)

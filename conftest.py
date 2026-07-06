@@ -1,7 +1,7 @@
 import os
 import pytest
 from playwright.sync_api import sync_playwright
-
+from utils.data_reader import load_json_data
 
 @pytest.fixture
 def page(request):
@@ -18,6 +18,17 @@ def page(request):
 
         browser.close()
 
+@pytest.fixture
+def users():
+    return load_json_data("test_data/users.json")
+
+@pytest.fixture
+def products():
+    return load_json_data("test_data/products.json")
+
+@pytest.fixture
+def checkout_data():
+    return load_json_data("test_data/checkout.json")
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):

@@ -1,3 +1,6 @@
+from config.settings import BASE_URL
+
+
 class LoginPage:
     def __init__(self, page):
         self.page = page
@@ -7,7 +10,7 @@ class LoginPage:
         self.error_message = "[data-test='error']"
 
     def open(self):
-        self.page.goto("https://www.saucedemo.com/")
+        self.page.goto(BASE_URL)
 
     def login(self, username, password):
         self.page.fill(self.username_input, username)
