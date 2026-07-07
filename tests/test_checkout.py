@@ -2,15 +2,9 @@ from pages.login_page import LoginPage
 from pages.product_page import ProductPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
-from utils.data_reader import load_json_data
 
 
-users = load_json_data("test_data/users.json")
-products = load_json_data("test_data/products.json")
-checkout_data = load_json_data("test_data/checkout.json")
-
-
-def test_complete_checkout_successfully(page):
+def test_complete_checkout_successfully(page, users, products,checkout_data):
     login_page = LoginPage(page)
     product_page = ProductPage(page)
     cart_page = CartPage(page)
@@ -40,7 +34,7 @@ def test_complete_checkout_successfully(page):
     assert checkout_page.get_success_message() == "Thank you for your order!"
 
 
-def test_checkout_requires_first_name(page):
+def test_checkout_requires_first_name(page, users, products,checkout_data):
     login_page = LoginPage(page)
     product_page = ProductPage(page)
     cart_page = CartPage(page)

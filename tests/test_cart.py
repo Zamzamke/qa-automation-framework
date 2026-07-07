@@ -1,14 +1,8 @@
 from pages.login_page import LoginPage
 from pages.product_page import ProductPage
 from pages.cart_page import CartPage
-from utils.data_reader import load_json_data
 
-
-users = load_json_data("test_data/users.json")
-products = load_json_data("test_data/products.json")
-
-
-def test_product_is_added_to_cart(page):
+def test_product_is_added_to_cart(page, users, products):
     login_page = LoginPage(page)
     product_page = ProductPage(page)
     cart_page = CartPage(page)
